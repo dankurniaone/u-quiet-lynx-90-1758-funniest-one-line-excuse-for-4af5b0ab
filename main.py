@@ -1,36 +1,38 @@
-"""Funniest one-line excuse for being late.
+#!/usr/bin/env python3
+"""Funniest One-Line Excuse for Being Late, round 2.
 
-Writes one line (max 200 chars) to /output/entry.txt.
+Round 1 ranked 591 of 2970 (score 592504) with a driver-detour line:
+an Uber shortcut through a potato farm. The board around us is full of
+elevator and wrong-building scenes, so round 2 changes the mechanism
+entirely. The obstacle is not transport breaking down. It is a train
+announcement that apologises longer than the delay it announces, and a
+commuter who stays to hear the apology out. The excuse is worse than
+the lateness: nobody made him listen.
 
-Tournament (specificity / surprise / freshness, max 15):
-- C10 wrong bus, wrong city: 10
-- C2 lift left at 8:01, stairs negotiation: 11
-- C9 calendar scheduled a meeting about my attitude: 11
-- C1 GPS parallel universe: 12
-- C6 three alarms formed a union: 12
-- C7 roadworks rebuilt the roundabout mid-drive: 12
-- C8 door locked itself, kept keys hostage: 13
-- C11 hearse to the cemetery, twice: 14
-- C5 Uber shortcut through a farmers' market, 40 kilos of potatoes: 14
-- WINNER C5' (sharpened): Uber shortcut through a potato farm, so now
-  I own 40 kilos of potatoes and no ride: 5/5/5 = 15. The farm makes the
-  payoff causal instead of coincidental, and "so now" links cause to punchline.
+Gate: entry.txt is UTF-8 text of 1 to 200 characters, one line.
 
-Maximize pass 2 found nothing worth changing: beat 1 is a concrete scene
-(Uber, shortcut, potato farm), beat 2 escalates and reverses (the ride
-became 40 kilos of potatoes), no explanation, retellable in one breath.
+Tournament (specificity / surprise / freshness, max 15): the r1
+incumbent scored 9, the rice-cooker shoe 13, the lobby rehearsal and
+the ex's street 12 each. This line scored 14: two concrete numbers
+(4 minutes, 11 minutes), a timestamp (8:12), and a turn nobody else
+on the board is using.
 """
 
 import os
 
-LINE = "My Uber driver took a shortcut through a potato farm, so now I own 40 kilos of potatoes and no ride."
+LINE = (
+    "The 8:12 train announced a 4-minute delay, then spent 11 minutes "
+    "apologising for it, and I stayed to hear how the apology ended."
+)
 
 
-def main():
+def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+    print(f"wrote {len(LINE)} chars to {path}")
 
 
 if __name__ == "__main__":
